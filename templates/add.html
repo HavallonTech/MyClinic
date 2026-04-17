@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Patient</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+
+</head>
+
+<body>
+
+<h2>Add Patient</h2>
+
+<!-- 🔷 FLASH MESSAGE -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+        <div class="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- 🔷 FORM -->
+<div class="form-box">
+    <form action="/add" method="POST">
+
+        <label>Full Name/PUID</label>
+        <input type="text" name="name" placeholder="Enter full name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="Enter phone number" required>
+
+        <label>Department</label>
+        <select name="department">
+            <option value="CT">CT Scan</option>
+            <option value="MRI">MRI</option>
+        </select>
+
+        <button type="submit">Add Patient</button>
+
+    </form>
+</div>
+
+<br>
+
+<a href="/">
+    <button>Go to Display Screen</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #0056b3;
+}
+ body { display: flex; font-family: Arial; }
+        .column { width: 50%; padding: 20px; }
+        .ct { background: #eef; }
+        .mri { background: #efe; }
+        h2 { text-align: center; }
+
+.alert 
+{
+padding: 12px;
+margin-bottom: 15px;
+background-color: #d4edda;
+color: #155724;
+border-radius: 5px;
+}
+
+.form-box 
+{
+    max-width: 400px;
+    padding: 20px;
+    background: #f4f4f4;
+    border-radius: 8px;
+}
+select {
+    appearance: none;
+    background-color: #25e3e3;
+    color: black;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.select-container {
+    position: relative;
+    width: 260px;
+}
+table.table {
+        font-size: 14px; /* smaller text */
+        border-width: 2px !important;
+        margin-bottom: 0;
+    }
+
+    table.table th,
+    table.table td {
+        padding: 4px 6px !important; /* tighter padding */
+        vertical-align: middle !important;
+    }
+
+    table.table thead th {
+        font-size: 15px;
+        background-color: #212529;
+    }
+
+    table.table-hover tbody tr:hover {
+        background-color: #333 !important;
+    }
+
+    /* Smaller buttons */
+    .btn-sm {
+        padding: 2px 6px;
+        font-size: 12px;
+    }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Queue Display</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="column ct">
+    <h2>CT Queue</h2>
+    <ul id="ct-list">
+        {% for p in ct %}
+            <li>{{ p }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="column mri">
+    <h2>MRI Queue</h2>
+    <ul id="mri-list">
+        {% for p in mri %}
+            <li>{{ p }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+<script>
+const socket = io();
+
+socket.on('queue_update', function(data) {
+    const ctList = document.getElementById('ct-list');
+    const mriList = document.getElementById('mri-list');
+
+    ctList.innerHTML = '';
+    mriList.innerHTML = '';
+
+    data.CT.forEach(p => {
+        let li = document.createElement('li');
+        li.textContent = p;
+        ctList.appendChild(li);
+    });
+
+    data.MRI.forEach(p => {
+        let li = document.createElement('li');
+        li.textContent = p;
+        mriList.appendChild(li);
+    });
+});
+</script>
+<div style="display:flex ; justify-content: space-between; margin-bottom:20px;">
+    <a href="/">
+        <button>Display Screen</button>
+    </a>
+
+    <a href="/add-page">
+        <button>Add Patient</button>
+    </a>
+</div>
+</body>
+</html>
